@@ -1,16 +1,16 @@
-import React, { useState, useEffect } from 'react'
-import {
-  Text,
-  View,
-  FlatList,
-  ActivityIndicator,
-  TouchableOpacity,
-  StyleSheet,
-  ScrollView,
-  Alert,
-} from 'react-native'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { openDatabaseSync } from 'expo-sqlite'
+import React, { useEffect, useState } from 'react'
+import {
+    ActivityIndicator,
+    Alert,
+    FlatList,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
+} from 'react-native'
 
 // Initialize SQLite database
 const db = openDatabaseSync('postsDatabase.db')
@@ -129,7 +129,7 @@ const Sampledata = () => {
   const retrieveFromSQLite = async () => {
     setLoading(true)
     try {
-      const result = await db.allAsync('SELECT * FROM posts')
+      const result = await db.getAllAsync('SELECT * FROM posts')
       if (result && result.length > 0) {
         setPosts(result as Post[])
         setDataSource('sqlite')
