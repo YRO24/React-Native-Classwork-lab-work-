@@ -1,13 +1,17 @@
-import { useRouter } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import { useTheme } from '../store/hooks';
+import { ThemeColors } from '../theme/colors';
 
 const Calculator = () => {
   const [display, setDisplay] = useState('0');
   const [previousValue, setPreviousValue] = useState<number | null>(null);
   const [operation, setOperation] = useState<string | null>(null);
   const [newNumber, setNewNumber] = useState(true);
-  const router = useRouter();
+  const navigation = useNavigation<any>();
+  const { theme } = useTheme();
+  const colors = ThemeColors[theme];
 
   const handleNumber = (num: string) => {
     if (newNumber) {
@@ -89,30 +93,30 @@ const Calculator = () => {
   ];
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backText}>← Back</Text>
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <View style={{ backgroundColor: colors.primary, paddingTop: 50, paddingHorizontal: 20, paddingBottom: 20, flexDirection: 'row', alignItems: 'center' }}>
+        <Pressable onPress={() => navigation.goBack()} style={{ marginRight: 15 }}>
+          <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>← Back</Text>
         </Pressable>
-        <Text style={styles.title}>Calculator</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: 'white', flex: 1 }}>Calculator</Text>
       </View>
 
-      <View style={styles.displayContainer}>
-        <Text style={styles.display}>{display}</Text>
+      <View style={{ backgroundColor: colors.background, margin: 20, padding: 20, shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}>
+        <Text style={{ fontSize: 48, fontWeight: 'bold', color: colors.text, textAlign: 'right' }}>{display}</Text>
       </View>
 
-      <View style={styles.buttonContainer}>
-        <Pressable onPress={handleClear} style={[styles.button, styles.clearBtn]}>
-          <Text style={styles.buttonText}>C</Text>
+      <View style={{ flexDirection: 'row', paddingHorizontal: 20, gap: 10, marginBottom: 10 }}>
+        <Pressable onPress={handleClear} style={{ flex: 1, backgroundColor: colors.danger, padding: 20, alignItems: 'center', shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}>
+          <Text style={{ fontSize: 20, fontWeight: '600', color: 'white' }}>C</Text>
         </Pressable>
-        <Pressable onPress={handleBackspace} style={[styles.button, styles.clearBtn]}>
-          <Text style={styles.buttonText}>BS</Text>
+        <Pressable onPress={handleBackspace} style={{ flex: 1, backgroundColor: colors.danger, padding: 20, alignItems: 'center', shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}>
+          <Text style={{ fontSize: 20, fontWeight: '600', color: 'white' }}>BS</Text>
         </Pressable>
       </View>
 
-      <ScrollView style={styles.gridContainer}>
+      <ScrollView style={{ paddingHorizontal: 20, paddingBottom: 30, flex: 1 }}>
         {buttons.map((row, rowIndex) => (
-          <View key={rowIndex} style={styles.row}>
+          <View key={rowIndex} style={{ flexDirection: 'row', marginBottom: 10, gap: 10 }}>
             {row.map((btn) => (
               <Pressable
                 key={btn}
@@ -122,14 +126,20 @@ const Calculator = () => {
                   else if (['+', '-', '*', '/'].includes(btn)) handleOperation(btn);
                   else handleNumber(btn);
                 }}
-                style={({ pressed }) => [
-                  styles.button,
-                  ['+', '-', '*', '/'].includes(btn) && styles.operationBtn,
-                  btn === '=' && styles.equalsBtn,
-                  { opacity: pressed ? 0.7 : 1 }
-                ]}
+                style={({ pressed }) => ({
+                  flex: 1,
+                  backgroundColor: ['+', '-', '*', '/'].includes(btn) ? colors.primary : (btn === '=' ? colors.secondary : colors.background),
+                  padding: 20,
+                  alignItems: 'center',
+                  shadowColor: 'black',
+                  shadowOffset: { width: 0, height: 2 },
+                  shadowOpacity: 0.1,
+                  shadowRadius: 4,
+                  elevation: 3,
+                  opacity: pressed ? 0.7 : 1
+                })}
               >
-                <Text style={styles.buttonText}>{btn}</Text>
+                <Text style={{ fontSize: 20, fontWeight: '600', color: ['+', '-', '*', '/'].includes(btn) || btn === '=' ? 'white' : colors.text }}>{btn}</Text>
               </Pressable>
             ))}
           </View>
@@ -138,93 +148,5 @@ const Calculator = () => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f5f5f5',
-  },
-  header: {
-    backgroundColor: '#6200ee',
-    paddingTop: 50,
-    paddingHorizontal: 20,
-    paddingBottom: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  backBtn: {
-    marginRight: 15,
-  },
-  backText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#fff',
-    flex: 1,
-  },
-  displayContainer: {
-    backgroundColor: '#fff',
-    margin: 20,
-    padding: 20,
-    borderRadius: 0,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  display: {
-    fontSize: 48,
-    fontWeight: 'bold',
-    color: '#333',
-    textAlign: 'right',
-  },
-  buttonContainer: {
-    flexDirection: 'row',
-    paddingHorizontal: 20,
-    gap: 10,
-    marginBottom: 10,
-  },
-  gridContainer: {
-    paddingHorizontal: 20,
-    paddingBottom: 30,
-    flex: 1,
-  },
-  row: {
-    flexDirection: 'row',
-    marginBottom: 10,
-    gap: 10,
-  },
-  button: {
-    flex: 1,
-    backgroundColor: '#fff',
-    padding: 20,
-    borderRadius: 0,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  clearBtn: {
-    backgroundColor: '#ff6b6b',
-  },
-  operationBtn: {
-    backgroundColor: '#6200ee',
-  },
-  equalsBtn: {
-    backgroundColor: '#4caf50',
-  },
-  buttonText: {
-    fontSize: 20,
-    fontWeight: '600',
-    color: '#fff',
-  },
-});
 
 export default Calculator;

@@ -1,27 +1,20 @@
-import { useRouter } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import React from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
-
+import { Pressable, Text, useWindowDimensions } from 'react-native';
 const Logo = () => {
-  const router = useRouter();
-
+  const navigation = useNavigation<any>();
+  const [width,height] = useWindowDimensions();
   const handleLogoPress = () => {
-    router.push('/login');
+    navigation.navigate('login');
   };
 
   return (
-    <Pressable onPress={handleLogoPress}>
-      <Text style={styles.logoText}>Toolly</Text>
+    <Pressable onPress={handleLogoPress} style={{
+
+    }}>
+      <Text style={{ fontSize: 48, fontWeight: 'bold', color: 'blueviolet', textAlign: 'center' }}>Toolly</Text>
     </Pressable>
   );
 };
-
-const styles = StyleSheet.create({
-  logoText: {
-    fontSize: 48,
-    fontWeight: 'bold',
-    color: '#6200ee',
-  },
-});
 
 export default Logo;

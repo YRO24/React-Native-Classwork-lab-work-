@@ -1,6 +1,9 @@
-import { useRouter } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import React, { useReducer } from 'react';
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, Text, TextInput, View } from 'react-native';
+import { useUser } from '../context/UserContext';
+import { useTheme } from '../store/hooks';
+import { ThemeColors } from '../theme/colors';
 
 interface FormState {
   email: string;
@@ -46,7 +49,10 @@ const formReducer = (state: FormState, action: FormAction): FormState => {
 
 const Login = () => {
   const [formState, dispatch] = useReducer(formReducer, initialState);
-  const router = useRouter();
+  const navigation = useNavigation<any>();
+  const { theme } = useTheme();
+  const { setUsername } = useUser();
+  const colors = ThemeColors[theme];
 
   const validateForm = () => {
     dispatch({ type: 'CLEAR_ERRORS' });
@@ -73,9 +79,10 @@ const Login = () => {
 
   const handleLogin = () => {
     if (validateForm()) {
+      setUsername(formState.email.split('@')[0]);
       Alert.alert('Success', `Logged in as ${formState.email}`);
       dispatch({ type: 'RESET' });
-      router.push('/home');
+      navigation.navigate('home');
     }
   };
 
@@ -84,105 +91,47 @@ const Login = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Login</Text>
+    <View style={{ flex: 1, padding: 20, justifyContent: 'center', backgroundColor: colors.background }}>
+      <Text style={{ fontSize: 32, fontWeight: 'bold', marginBottom: 30, textAlign: 'center', color: colors.text }}>Login</Text>
 
-      <Text style={styles.label}>Email</Text>
+      <Text style={{ fontSize: 16, fontWeight: '600', marginBottom: 8, color: colors.text }}>Email</Text>
       <TextInput
-        style={[styles.input, formState.errors.email && styles.inputError]}
+        style={[
+          { borderWidth: 1, borderColor: colors.border, padding: 12, marginBottom: 16, backgroundColor: colors.background, fontSize: 16, color: colors.text },
+          formState.errors.email && { borderColor: colors.danger }
+        ]}
         placeholder="Enter your email"
-        placeholderTextColor="#999"
+        placeholderTextColor={colors.text}
         value={formState.email}
         onChangeText={(text) => dispatch({ type: 'SET_EMAIL', payload: text })}
         keyboardType="email-address"
       />
-      {formState.errors.email && <Text style={styles.errorText}>{formState.errors.email}</Text>}
+      {formState.errors.email && <Text style={{ color: colors.danger, fontSize: 14, marginBottom: 12, marginTop: -8 }}>{formState.errors.email}</Text>}
 
-      <Text style={styles.label}>Password</Text>
+      <Text style={{ fontSize: 16, fontWeight: '600', marginBottom: 8, color: colors.text }}>Password</Text>
       <TextInput
-        style={[styles.input, formState.errors.password && styles.inputError]}
+        style={[
+          { borderWidth: 1, borderColor: colors.border, padding: 12, marginBottom: 16, backgroundColor: colors.background, fontSize: 16, color: colors.text },
+          formState.errors.password && { borderColor: colors.danger }
+        ]}
         placeholder="Enter your password"
-        placeholderTextColor="#999"
+        placeholderTextColor={colors.text}
         value={formState.password}
         onChangeText={(text) => dispatch({ type: 'SET_PASSWORD', payload: text })}
         secureTextEntry
       />
-      {formState.errors.password && <Text style={styles.errorText}>{formState.errors.password}</Text>}
+      {formState.errors.password && <Text style={{ color: colors.danger, fontSize: 14, marginBottom: 12, marginTop: -8 }}>{formState.errors.password}</Text>}
 
-      <View style={styles.buttonContainer}>
-        <Pressable style={styles.loginButton} onPress={handleLogin}>
-          <Text style={styles.buttonText}>Login</Text>
+      <View style={{ flexDirection: 'row', gap: 12, marginTop: 20 }}>
+        <Pressable style={{ flex: 1, backgroundColor: 'dodgerblue', padding: 14, alignItems: 'center' }} onPress={handleLogin}>
+          <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Login</Text>
         </Pressable>
-        <Pressable style={styles.resetButton} onPress={handleReset}>
-          <Text style={styles.buttonText}>Reset</Text>
+        <Pressable style={{ flex: 1, backgroundColor: 'darkgray', padding: 14, alignItems: 'center' }} onPress={handleReset}>
+          <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Reset</Text>
         </Pressable>
       </View>
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    justifyContent: 'center',
-    backgroundColor: '#f5f5f5'
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    marginBottom: 30,
-    textAlign: 'center',
-    color: '#333'
-  },
-  label: {
-    fontSize: 16,
-    fontWeight: '600',
-    marginBottom: 8,
-    color: '#333'
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#ddd',
-    padding: 12,
-    marginBottom: 16,
-    borderRadius: 0,
-    backgroundColor: '#fff',
-    fontSize: 16
-  },
-  inputError: {
-    borderColor: '#ff6b6b'
-  },
-  errorText: {
-    color: '#ff6b6b',
-    fontSize: 14,
-    marginBottom: 12,
-    marginTop: -8
-  },
-  buttonContainer: {
-    flexDirection: 'row',
-    gap: 12,
-    marginTop: 20
-  },
-  loginButton: {
-    flex: 1,
-    backgroundColor: '#007AFF',
-    padding: 14,
-    borderRadius: 0,
-    alignItems: 'center'
-  },
-  resetButton: {
-    flex: 1,
-    backgroundColor: '#666',
-    padding: 14,
-    borderRadius: 0,
-    alignItems: 'center'
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600'
-  }
-});
 
 export default Login;

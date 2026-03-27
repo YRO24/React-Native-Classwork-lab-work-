@@ -1,6 +1,8 @@
-import { useRouter } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { useTheme } from '../store/hooks';
+import { ThemeColors } from '../theme/colors';
 
 const AgeCalculator = () => {
   const [day, setDay] = useState('');
@@ -12,7 +14,9 @@ const AgeCalculator = () => {
     days: number;
     totalDays: number;
   } | null>(null);
-  const router = useRouter();
+  const navigation = useNavigation<any>();
+  const { theme } = useTheme();
+  const colors = ThemeColors[theme];
 
   const calculateAge = () => {
     if (!day || !month || !year) return;
@@ -57,23 +61,23 @@ const AgeCalculator = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backText}>← Back</Text>
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <View style={{ backgroundColor: colors.primary, paddingTop: 50, paddingHorizontal: 20, paddingBottom: 20, flexDirection: 'row', alignItems: 'center' }}>
+        <Pressable onPress={() => navigation.goBack()} style={{ marginRight: 15 }}>
+          <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>← Back</Text>
         </Pressable>
-        <Text style={styles.title}>Age Calculator</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: 'white', flex: 1 }}>Age Calculator</Text>
       </View>
 
-      <ScrollView style={styles.content}>
-        <View style={styles.card}>
-          <Text style={styles.subtitle}>Enter your birth date</Text>
+      <ScrollView style={{ padding: 20 }}>
+        <View style={{ backgroundColor: colors.background, padding: 16, marginBottom: 16, shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}>
+          <Text style={{ fontSize: 16, fontWeight: '600', color: colors.text, marginBottom: 16 }}>Enter your birth date</Text>
           
-          <View style={styles.dateInputs}>
-            <View style={styles.inputGroup}>
-              <Text style={styles.label}>Day</Text>
+          <View style={{ flexDirection: 'row', gap: 12 }}>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 14, fontWeight: '600', color: colors.text, marginBottom: 6 }}>Day</Text>
               <TextInput
-                style={styles.input}
+                style={{ borderWidth: 1, borderColor: colors.border, paddingHorizontal: 12, paddingVertical: 12, fontSize: 16, color: colors.text, textAlign: 'center', backgroundColor: colors.background }}
                 placeholder="01"
                 keyboardType="decimal-pad"
                 value={day}
@@ -84,14 +88,14 @@ const AgeCalculator = () => {
                   }
                 }}
                 maxLength={2}
-                placeholderTextColor="#999"
+                placeholderTextColor="gray"
               />
             </View>
 
-            <View style={styles.inputGroup}>
-              <Text style={styles.label}>Month</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 14, fontWeight: '600', color: colors.text, marginBottom: 6 }}>Month</Text>
               <TextInput
-                style={styles.input}
+                style={{ borderWidth: 1, borderColor: colors.border, paddingHorizontal: 12, paddingVertical: 12, fontSize: 16, color: colors.text, textAlign: 'center', backgroundColor: colors.background }}
                 placeholder="01"
                 keyboardType="decimal-pad"
                 value={month}
@@ -102,56 +106,56 @@ const AgeCalculator = () => {
                   }
                 }}
                 maxLength={2}
-                placeholderTextColor="#999"
+                placeholderTextColor="gray"
               />
             </View>
 
-            <View style={styles.inputGroup}>
-              <Text style={styles.label}>Year</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 14, fontWeight: '600', color: colors.text, marginBottom: 6 }}>Year</Text>
               <TextInput
-                style={styles.input}
+                style={{ borderWidth: 1, borderColor: colors.border, paddingHorizontal: 12, paddingVertical: 12, fontSize: 16, color: colors.text, textAlign: 'center', backgroundColor: colors.background }}
                 placeholder="1990"
                 keyboardType="decimal-pad"
                 value={year}
                 onChangeText={setYear}
                 maxLength={4}
-                placeholderTextColor="#999"
+                placeholderTextColor={colors.text}
               />
             </View>
           </View>
         </View>
 
-        <View style={styles.buttonRow}>
-          <Pressable onPress={handleCalculate} style={styles.calculateBtn}>
-            <Text style={styles.calculateBtnText}>Calculate</Text>
+        <View style={{ flexDirection: 'row', gap: 10, marginBottom: 20 }}>
+          <Pressable onPress={handleCalculate} style={{ flex: 1, backgroundColor: colors.secondary, paddingVertical: 14, alignItems: 'center' }}>
+            <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Calculate</Text>
           </Pressable>
-          <Pressable onPress={handleClear} style={styles.clearBtn}>
-            <Text style={styles.clearBtnText}>Clear</Text>
+          <Pressable onPress={handleClear} style={{ flex: 1, backgroundColor: colors.danger, paddingVertical: 14, alignItems: 'center' }}>
+            <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Clear</Text>
           </Pressable>
         </View>
 
         {result && (
-          <View style={styles.resultCard}>
-            <Text style={styles.resultTitle}>Your Age</Text>
+          <View style={{ backgroundColor: colors.background, padding: 20, shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}>
+            <Text style={{ fontSize: 20, fontWeight: 'bold', color: colors.text, marginBottom: 16, textAlign: 'center' }}>Your Age</Text>
             
-            <View style={styles.ageDisplay}>
-              <View style={styles.ageItem}>
-                <Text style={styles.ageValue}>{result.years}</Text>
-                <Text style={styles.ageLabel}>Years</Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-around', marginBottom: 20 }}>
+              <View style={{ alignItems: 'center' }}>
+                <Text style={{ fontSize: 28, fontWeight: 'bold', color: colors.primary }}>{result.years}</Text>
+                <Text style={{ fontSize: 12, color: colors.text, marginTop: 4 }}>Years</Text>
               </View>
-              <View style={styles.ageItem}>
-                <Text style={styles.ageValue}>{result.months}</Text>
-                <Text style={styles.ageLabel}>Months</Text>
+              <View style={{ alignItems: 'center' }}>
+                <Text style={{ fontSize: 28, fontWeight: 'bold', color: colors.primary }}>{result.months}</Text>
+                <Text style={{ fontSize: 12, color: colors.text, marginTop: 4 }}>Months</Text>
               </View>
-              <View style={styles.ageItem}>
-                <Text style={styles.ageValue}>{result.days}</Text>
-                <Text style={styles.ageLabel}>Days</Text>
+              <View style={{ alignItems: 'center' }}>
+                <Text style={{ fontSize: 28, fontWeight: 'bold', color: colors.primary }}>{result.days}</Text>
+                <Text style={{ fontSize: 12, color: colors.text, marginTop: 4 }}>Days</Text>
               </View>
             </View>
 
-            <View style={styles.infoBox}>
-              <Text style={styles.infoLabel}>Total Days Lived</Text>
-              <Text style={styles.infoValue}>{result.totalDays.toLocaleString()}</Text>
+            <View style={{ backgroundColor: colors.background, padding: 12, alignItems: 'center', borderWidth: 1, borderColor: colors.border }}>
+              <Text style={{ fontSize: 12, color: colors.text }}>Total Days Lived</Text>
+              <Text style={{ fontSize: 24, fontWeight: 'bold', color: colors.primary, marginTop: 4 }}>{result.totalDays.toLocaleString()}</Text>
             </View>
           </View>
         )}
@@ -159,157 +163,5 @@ const AgeCalculator = () => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f5f5f5',
-  },
-  header: {
-    backgroundColor: '#6200ee',
-    paddingTop: 50,
-    paddingHorizontal: 20,
-    paddingBottom: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  backBtn: {
-    marginRight: 15,
-  },
-  backText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#fff',
-    flex: 1,
-  },
-  content: {
-    padding: 20,
-  },
-  card: {
-    backgroundColor: '#fff',
-    borderRadius: 0,
-    padding: 16,
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  subtitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
-    marginBottom: 16,
-  },
-  dateInputs: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-  inputGroup: {
-    flex: 1,
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#666',
-    marginBottom: 6,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 0,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 16,
-    color: '#333',
-    textAlign: 'center',
-  },
-  buttonRow: {
-    flexDirection: 'row',
-    gap: 10,
-    marginBottom: 20,
-  },
-  calculateBtn: {
-    flex: 1,
-    backgroundColor: '#4CAF50',
-    paddingVertical: 14,
-    borderRadius: 0,
-    alignItems: 'center',
-  },
-  calculateBtnText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  clearBtn: {
-    flex: 1,
-    backgroundColor: '#f44336',
-    paddingVertical: 14,
-    borderRadius: 0,
-    alignItems: 'center',
-  },
-  clearBtnText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  resultCard: {
-    backgroundColor: '#fff',
-    borderRadius: 0,
-    padding: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  resultTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 16,
-    textAlign: 'center',
-  },
-  ageDisplay: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    marginBottom: 20,
-  },
-  ageItem: {
-    alignItems: 'center',
-  },
-  ageValue: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#6200ee',
-  },
-  ageLabel: {
-    fontSize: 12,
-    color: '#666',
-    marginTop: 4,
-  },
-  infoBox: {
-    backgroundColor: '#f5f5f5',
-    borderRadius: 0,
-    padding: 12,
-    alignItems: 'center',
-  },
-  infoLabel: {
-    fontSize: 12,
-    color: '#666',
-  },
-  infoValue: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#6200ee',
-    marginTop: 4,
-  },
-});
 
 export default AgeCalculator;

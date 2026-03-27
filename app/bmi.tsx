@@ -1,6 +1,8 @@
-import { useRouter } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { useTheme } from '../store/hooks';
+import { ThemeColors } from '../theme/colors';
 
 const BMICalculator = () => {
   const [unit, setUnit] = useState<'metric' | 'imperial'>('metric');
@@ -9,7 +11,9 @@ const BMICalculator = () => {
   const [heightCm, setHeightCm] = useState('');
   const [bmi, setBMI] = useState<number | null>(null);
   const [category, setCategory] = useState('');
-  const router = useRouter();
+  const navigation = useNavigation<any>();
+  const { theme } = useTheme();
+  const colors = ThemeColors[theme];
 
   const calculateBMI = () => {
     let w = parseFloat(weight);
@@ -46,17 +50,32 @@ const BMICalculator = () => {
     setCategory('');
   };
 
+  const getCategoryColor = (cat: string) => {
+    switch (cat) {
+      case 'Underweight':
+        return { backgroundColor: 'dodgerblue' };
+      case 'Normal weight':
+        return { backgroundColor: 'seagreen' };
+      case 'Overweight':
+        return { backgroundColor: 'orange' };
+      case 'Obese':
+        return { backgroundColor: 'tomato' };
+      default:
+        return { backgroundColor: 'darkgray' };
+    }
+  };
+
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Pressable onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={styles.backText}>← Back</Text>
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <View style={{ backgroundColor: colors.primary, paddingTop: 50, paddingHorizontal: 20, paddingBottom: 20, flexDirection: 'row', alignItems: 'center' }}>
+        <Pressable onPress={() => navigation.goBack()} style={{ marginRight: 15 }}>
+          <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>← Back</Text>
         </Pressable>
-        <Text style={styles.title}>BMI Calculator</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: 'white', flex: 1 }}>BMI Calculator</Text>
       </View>
 
-      <ScrollView style={styles.content}>
-        <View style={styles.unitToggle}>
+      <ScrollView style={{ padding: 20 }}>
+        <View style={{ flexDirection: 'row', gap: 10, marginBottom: 20 }}>
           {(['metric', 'imperial'] as const).map((u) => (
             <Pressable
               key={u}
@@ -64,89 +83,92 @@ const BMICalculator = () => {
                 setUnit(u);
                 handleClear();
               }}
-              style={[
-                styles.unitBtn,
-                unit === u && styles.unitBtnActive
-              ]}
+              style={{
+                flex: 1,
+                paddingVertical: 10,
+                backgroundColor: unit === u ? colors.primary : colors.background,
+                alignItems: 'center'
+              }}
             >
-              <Text style={[
-                styles.unitBtnText,
-                unit === u && styles.unitBtnTextActive
-              ]}>
+              <Text style={{
+                fontSize: 14,
+                fontWeight: '600',
+                color: unit === u ? 'white' : colors.text
+              }}>
                 {u === 'metric' ? 'Metric' : 'Imperial'}
               </Text>
             </Pressable>
           ))}
         </View>
 
-        <View style={styles.card}>
-          <Text style={styles.label}>Weight{unit === 'metric' ? ' (kg)' : ' (lbs)'}</Text>
+        <View style={{ backgroundColor: colors.background, padding: 16, marginBottom: 16, shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}>
+          <Text style={{ fontSize: 16, fontWeight: '600', color: colors.text, marginBottom: 10 }}>Weight{unit === 'metric' ? ' (kg)' : ' (lbs)'}</Text>
           <TextInput
-            style={styles.input}
+            style={{ borderWidth: 1, borderColor: colors.border, paddingHorizontal: 12, paddingVertical: 12, fontSize: 16, color: colors.text, backgroundColor: colors.background }}
             placeholder="Enter weight"
             keyboardType="decimal-pad"
             value={weight}
             onChangeText={setWeight}
-            placeholderTextColor="#999"
+            placeholderTextColor={colors.text}
           />
         </View>
 
-        <View style={styles.card}>
-          <Text style={styles.label}>Height</Text>
+        <View style={{ backgroundColor: colors.background, padding: 16, marginBottom: 16, shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}>
+          <Text style={{ fontSize: 16, fontWeight: '600', color: colors.text, marginBottom: 10 }}>Height</Text>
           {unit === 'metric' ? (
             <>
               <TextInput
-                style={styles.input}
+                style={{ borderWidth: 1, borderColor: 'lightgray', paddingHorizontal: 12, paddingVertical: 12, fontSize: 16, color: 'darkslategray' }}
                 placeholder="Enter height (cm)"
                 keyboardType="decimal-pad"
                 value={height}
                 onChangeText={setHeight}
-                placeholderTextColor="#999"
+                placeholderTextColor={colors.text}
               />
             </>
           ) : (
             <>
               <TextInput
-                style={styles.input}
+                style={{ borderWidth: 1, borderColor: 'lightgray', paddingHorizontal: 12, paddingVertical: 12, fontSize: 16, color: 'darkslategray' }}
                 placeholder="Feet"
                 keyboardType="decimal-pad"
                 value={height}
                 onChangeText={setHeight}
-                placeholderTextColor="#999"
+                placeholderTextColor="gray"
               />
               <TextInput
-                style={[styles.input, { marginTop: 10 }]}
+                style={{ marginTop: 10, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 12, paddingVertical: 12, fontSize: 16, color: colors.text, backgroundColor: colors.background }}
                 placeholder="Inches"
                 keyboardType="decimal-pad"
                 value={heightCm}
                 onChangeText={setHeightCm}
-                placeholderTextColor="#999"
+                placeholderTextColor={colors.text}
               />
             </>
           )}
         </View>
 
-        <View style={styles.buttonRow}>
-          <Pressable onPress={handleCalculate} style={styles.calculateBtn}>
-            <Text style={styles.calculateBtnText}>Calculate</Text>
+        <View style={{ flexDirection: 'row', gap: 10 }}>
+          <Pressable onPress={handleCalculate} style={{ flex: 1, backgroundColor: colors.secondary, paddingVertical: 14, alignItems: 'center' }}>
+            <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Calculate</Text>
           </Pressable>
-          <Pressable onPress={handleClear} style={styles.clearBtn}>
-            <Text style={styles.clearBtnText}>Clear</Text>
+          <Pressable onPress={handleClear} style={{ flex: 1, backgroundColor: colors.danger, paddingVertical: 14, alignItems: 'center' }}>
+            <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Clear</Text>
           </Pressable>
         </View>
 
         {bmi !== null && (
-          <View style={styles.resultCard}>
-            <Text style={styles.resultLabel}>Your BMI</Text>
-            <Text style={styles.resultValue}>{bmi.toFixed(1)}</Text>
-            <View style={[styles.categoryBadge, getCategoryColor(category)]}>
-              <Text style={styles.categoryText}>{category}</Text>
+          <View style={{ backgroundColor: colors.background, padding: 20, marginTop: 20, alignItems: 'center', shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}>
+            <Text style={{ fontSize: 16, color: colors.text, marginBottom: 10 }}>Your BMI</Text>
+            <Text style={{ fontSize: 48, fontWeight: 'bold', color: colors.primary, marginBottom: 10 }}>{bmi.toFixed(1)}</Text>
+            <View style={[{ paddingVertical: 10, paddingHorizontal: 20, marginBottom: 16 }, getCategoryColor(category)]}>
+              <Text style={{ color: 'white', fontWeight: '600', fontSize: 16 }}>{category}</Text>
             </View>
-            <View style={styles.infoBox}>
-              <Text style={styles.infoText}>• Underweight: &lt; 18.5</Text>
-              <Text style={styles.infoText}>• Normal: 18.5 - 24.9</Text>
-              <Text style={styles.infoText}>• Overweight: 25 - 29.9</Text>
-              <Text style={styles.infoText}>• Obese: ≥ 30</Text>
+            <View style={{ backgroundColor: colors.background, padding: 12, width: '100%', borderWidth: 1, borderColor: colors.border }}>
+              <Text style={{ fontSize: 12, color: colors.text, marginVertical: 4 }}>• Underweight: &lt; 18.5</Text>
+              <Text style={{ fontSize: 12, color: colors.text, marginVertical: 4 }}>• Normal: 18.5 - 24.9</Text>
+              <Text style={{ fontSize: 12, color: colors.text, marginVertical: 4 }}>• Overweight: 25 - 29.9</Text>
+              <Text style={{ fontSize: 12, color: colors.text, marginVertical: 4 }}>• Obese: ≥ 30</Text>
             </View>
           </View>
         )}
@@ -154,174 +176,5 @@ const BMICalculator = () => {
     </View>
   );
 };
-
-const getCategoryColor = (category: string) => {
-  switch (category) {
-    case 'Underweight':
-      return { backgroundColor: '#2196F3' };
-    case 'Normal weight':
-      return { backgroundColor: '#4CAF50' };
-    case 'Overweight':
-      return { backgroundColor: '#FF9800' };
-    case 'Obese':
-      return { backgroundColor: '#F44336' };
-    default:
-      return { backgroundColor: '#666' };
-  }
-};
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f5f5f5',
-  },
-  header: {
-    backgroundColor: '#6200ee',
-    paddingTop: 50,
-    paddingHorizontal: 20,
-    paddingBottom: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  backBtn: {
-    marginRight: 15,
-  },
-  backText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#fff',
-    flex: 1,
-  },
-  content: {
-    padding: 20,
-  },
-  unitToggle: {
-    flexDirection: 'row',
-    gap: 10,
-    marginBottom: 20,
-  },
-  unitBtn: {
-    flex: 1,
-    paddingVertical: 10,
-    borderRadius: 0,
-    backgroundColor: '#e0e0e0',
-    alignItems: 'center',
-  },
-  unitBtnActive: {
-    backgroundColor: '#6200ee',
-  },
-  unitBtnText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#333',
-  },
-  unitBtnTextActive: {
-    color: '#fff',
-  },
-  card: {
-    backgroundColor: '#fff',
-    borderRadius: 0,
-    padding: 16,
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  label: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
-    marginBottom: 10,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 0,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
-    fontSize: 16,
-    color: '#333',
-  },
-  buttonRow: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-  calculateBtn: {
-    flex: 1,
-    backgroundColor: '#4CAF50',
-    paddingVertical: 14,
-    borderRadius: 0,
-    alignItems: 'center',
-  },
-  calculateBtnText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  clearBtn: {
-    flex: 1,
-    backgroundColor: '#f44336',
-    paddingVertical: 14,
-    borderRadius: 0,
-    alignItems: 'center',
-  },
-  clearBtnText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  resultCard: {
-    backgroundColor: '#fff',
-    borderRadius: 0,
-    padding: 20,
-    marginTop: 20,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  resultLabel: {
-    fontSize: 16,
-    color: '#666',
-    marginBottom: 10,
-  },
-  resultValue: {
-    fontSize: 48,
-    fontWeight: 'bold',
-    color: '#6200ee',
-    marginBottom: 10,
-  },
-  categoryBadge: {
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderRadius: 0,
-    marginBottom: 16,
-  },
-  categoryText: {
-    color: '#fff',
-    fontWeight: '600',
-    fontSize: 16,
-  },
-  infoBox: {
-    backgroundColor: '#f5f5f5',
-    padding: 12,
-    borderRadius: 0,
-    width: '100%',
-  },
-  infoText: {
-    fontSize: 12,
-    color: '#666',
-    marginVertical: 4,
-  },
-});
 
 export default BMICalculator;

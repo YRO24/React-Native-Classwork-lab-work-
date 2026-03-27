@@ -1,9 +1,15 @@
-import { useRouter } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import { useUser } from '../context/UserContext';
+import { useTheme } from '../store/hooks';
+import { ThemeColors } from '../theme/colors';
 
 const Home = () => {
-  const router = useRouter();
+  const navigation = useNavigation<any>();
+  const { theme, toggleTheme } = useTheme();
+  const { username, setUsername } = useUser();
+  const colors = ThemeColors[theme];
 
   const tools = [
     { name: 'Calculator', route: '/calculator' },
@@ -12,98 +18,56 @@ const Home = () => {
     { name: 'Age Calculator', route: '/age' },
     { name: 'Tip Calculator', route: '/tip' },
     { name: 'Percentage', route: '/percentage' },
+    { name: 'Sampledata', route:'/sampledata'},
   ];
 
   const handleLogout = () => {
-    router.push('/login');
+    setUsername(null);
+    navigation.navigate('login');
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Toolly</Text>
-        <Pressable onPress={handleLogout} style={styles.logoutBtn}>
-          <Text style={styles.logoutText}>Logout</Text>
-        </Pressable>
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <View style={{ backgroundColor: colors.primary, paddingTop: 50, paddingBottom: 20, paddingHorizontal: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <View>
+          <Text style={{ fontSize: 28, fontWeight: 'bold', color: 'white' }}>Toolly</Text>
+          {username && <Text style={{ fontSize: 12, color: 'rgba(255,255,255,0.8)' }}>Welcome, {username}!</Text>}
+        </View>
+        <View style={{ flexDirection: 'row', gap: 10 }}>
+          <Pressable onPress={toggleTheme} style={{ backgroundColor: 'rgba(255,255,255,0.3)', paddingVertical: 8, paddingHorizontal: 12 }}>
+            <Text style={{ color: 'white', fontWeight: '600', fontSize: 12 }}>{theme === 'light' ? '🌙' : '☀️'}</Text>
+          </Pressable>
+          <Pressable onPress={handleLogout} style={{ backgroundColor: 'rgba(255,255,255,0.3)', paddingVertical: 8, paddingHorizontal: 16 }}>
+            <Text style={{ color: 'white', fontWeight: '600', fontSize: 14 }}>Logout</Text>
+          </Pressable>
+        </View>
       </View>
 
-      <ScrollView style={styles.content} contentContainerStyle={styles.grid}>
+      <ScrollView style={{ flex: 1, padding: 20 }} contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', paddingBottom: 20 }}>
         {tools.map((tool, index) => (
           <Pressable
             key={index}
-            onPress={() => router.push(tool.route)}
-            style={({ pressed }) => [
-              styles.toolCard,
-              { opacity: pressed ? 0.7 : 1 }
-            ]}
+            onPress={() => navigation.navigate(tool.route.substring(1))}
+            style={({ pressed }) => ({
+              width: '48%',
+              backgroundColor: colors.background,
+              padding: 20,
+              marginBottom: 16,
+              alignItems: 'center',
+              shadowColor: 'black',
+              shadowOffset: { width: 0, height: 2 },
+              shadowOpacity: 0.1,
+              shadowRadius: 4,
+              elevation: 3,
+              opacity: pressed ? 0.7 : 1
+            })}
           >
-            <Text style={styles.toolName}>{tool.name}</Text>
+            <Text style={{ fontSize: 14, fontWeight: '600', color: colors.text, textAlign: 'center' }}>{tool.name}</Text>
           </Pressable>
         ))}
       </ScrollView>
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f5f5f5',
-  },
-  header: {
-    backgroundColor: '#6200ee',
-    paddingTop: 50,
-    paddingBottom: 20,
-    paddingHorizontal: 20,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#fff',
-  },
-  logoutBtn: {
-    backgroundColor: 'rgba(255,255,255,0.3)',
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 0,
-  },
-  logoutText: {
-    color: '#fff',
-    fontWeight: '600',
-    fontSize: 14,
-  },
-  content: {
-    flex: 1,
-    padding: 20,
-  },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    paddingBottom: 20,
-  },
-  toolCard: {
-    width: '48%',
-    backgroundColor: '#fff',
-    borderRadius: 0,
-    padding: 20,
-    marginBottom: 16,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  toolName: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#333',
-    textAlign: 'center',
-  },
-});
 
 export default Home;
