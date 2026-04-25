@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { ScrollView, Text, TextInput, View } from 'react-native';
+import AnimatedButton from './components/AnimatedButton';
 import { useTheme } from '../store/hooks';
 import { ThemeColors } from '../theme/colors';
 
@@ -58,38 +59,35 @@ const PercentageCalculator = () => {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={{ backgroundColor: colors.primary, paddingTop: 50, paddingHorizontal: 20, paddingBottom: 20, flexDirection: 'row', alignItems: 'center' }}>
-        <Pressable onPress={() => navigation.goBack()} style={{ marginRight: 15 }}>
-          <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>← Back</Text>
-        </Pressable>
+        <AnimatedButton
+          onPress={() => navigation.goBack()}
+          title="← Back"
+          style={{ marginRight: 15 }}
+          textStyle={{ color: 'white', fontSize: 16, fontWeight: '600' }}
+        />
         <Text style={{ fontSize: 24, fontWeight: 'bold', color: 'white', flex: 1 }}>Percentage</Text>
       </View>
 
       <ScrollView style={{ padding: 20 }}>
         <View style={{ flexDirection: 'row', gap: 10, marginBottom: 20 }}>
-          <Pressable
+          <AnimatedButton
             onPress={() => handleTypeChange('percent_of')}
+            title="% of"
             style={{ flex: 1, paddingVertical: 10, backgroundColor: calcType === 'percent_of' ? colors.primary : colors.background, alignItems: 'center' }}
-          >
-            <Text style={{ fontSize: 12, fontWeight: '600', color: calcType === 'percent_of' ? 'white' : colors.text }}>
-              % of
-            </Text>
-          </Pressable>
-          <Pressable
+            textStyle={{ fontSize: 12, fontWeight: '600', color: calcType === 'percent_of' ? 'white' : colors.text }}
+          />
+          <AnimatedButton
             onPress={() => handleTypeChange('what_percent')}
+            title="What %"
             style={{ flex: 1, paddingVertical: 10, backgroundColor: calcType === 'what_percent' ? colors.primary : colors.background, alignItems: 'center' }}
-          >
-            <Text style={{ fontSize: 12, fontWeight: '600', color: calcType === 'what_percent' ? 'white' : colors.text }}>
-              What %
-            </Text>
-          </Pressable>
-          <Pressable
+            textStyle={{ fontSize: 12, fontWeight: '600', color: calcType === 'what_percent' ? 'white' : colors.text }}
+          />
+          <AnimatedButton
             onPress={() => handleTypeChange('percent_change')}
+            title="% Change"
             style={{ flex: 1, paddingVertical: 10, backgroundColor: calcType === 'percent_change' ? colors.primary : colors.background, alignItems: 'center' }}
-          >
-            <Text style={{ fontSize: 12, fontWeight: '600', color: calcType === 'percent_change' ? 'white' : colors.text }}>
-              % Change
-            </Text>
-          </Pressable>
+            textStyle={{ fontSize: 12, fontWeight: '600', color: calcType === 'percent_change' ? 'white' : colors.text }}
+          />
         </View>
 
         <View style={{ backgroundColor: colors.background, padding: 16, marginBottom: 16, shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}>
@@ -161,12 +159,18 @@ const PercentageCalculator = () => {
         </View>
 
         <View style={{ flexDirection: 'row', gap: 10, marginBottom: 20 }}>
-          <Pressable onPress={handleCalculate} style={{ flex: 1, backgroundColor: colors.secondary, paddingVertical: 14, alignItems: 'center' }}>
-            <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Calculate</Text>
-          </Pressable>
-          <Pressable onPress={handleClear} style={{ flex: 1, backgroundColor: colors.danger, paddingVertical: 14, alignItems: 'center' }}>
-            <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Clear</Text>
-          </Pressable>
+          <AnimatedButton
+            onPress={handleCalculate}
+            title="Calculate"
+            style={{ flex: 1, backgroundColor: colors.secondary, paddingVertical: 14, alignItems: 'center' }}
+            textStyle={{ color: 'white', fontSize: 16, fontWeight: '600' }}
+          />
+          <AnimatedButton
+            onPress={handleClear}
+            title="Clear"
+            style={{ flex: 1, backgroundColor: colors.danger, paddingVertical: 14, alignItems: 'center' }}
+            textStyle={{ color: 'white', fontSize: 16, fontWeight: '600' }}
+          />
         </View>
 
         {result !== null && (

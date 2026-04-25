@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { ScrollView, Text, TextInput, View } from 'react-native';
+import AnimatedButton from './components/AnimatedButton';
 import { useTheme } from '../store/hooks';
 import { ThemeColors } from '../theme/colors';
 
@@ -83,18 +84,22 @@ const Converter = () => {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={{ backgroundColor: colors.primary, paddingTop: 50, paddingHorizontal: 20, paddingBottom: 20, flexDirection: 'row', alignItems: 'center' }}>
-        <Pressable onPress={() => navigation.goBack()} style={{ marginRight: 15 }}>
-          <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>← Back</Text>
-        </Pressable>
+        <AnimatedButton
+          onPress={() => navigation.goBack()}
+          title="← Back"
+          style={{ marginRight: 15 }}
+          textStyle={{ color: 'white', fontSize: 16, fontWeight: '600' }}
+        />
         <Text style={{ fontSize: 24, fontWeight: 'bold', color: 'white', flex: 1 }}>Unit Converter</Text>
       </View>
 
       <ScrollView style={{ padding: 20 }}>
         <View style={{ flexDirection: 'row', gap: 10, marginBottom: 20 }}>
           {(['length', 'weight', 'temperature'] as const).map((type) => (
-            <Pressable
+            <AnimatedButton
               key={type}
               onPress={() => handleTypeChange(type)}
+              title={conversions[type].name}
               style={{
                 flex: 1,
                 paddingVertical: 10,
@@ -102,15 +107,12 @@ const Converter = () => {
                 backgroundColor: conversionType === type ? colors.primary : colors.background,
                 alignItems: 'center'
               }}
-            >
-              <Text style={{
+              textStyle={{
                 fontSize: 12,
                 fontWeight: '600',
                 color: conversionType === type ? 'white' : colors.text
-              }}>
-                {conversions[type].name}
-              </Text>
-            </Pressable>
+              }}
+            />
           ))}
         </View>
 
@@ -118,9 +120,10 @@ const Converter = () => {
           <Text style={{ fontSize: 16, fontWeight: '600', color: colors.text, marginBottom: 10 }}>From:</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
             {units.map((unit) => (
-              <Pressable
+              <AnimatedButton
                 key={unit}
                 onPress={() => setFromUnit(unit)}
+                title={unit}
                 style={{
                   backgroundColor: fromUnit === unit ? colors.primary : colors.background,
                   paddingVertical: 8,
@@ -128,14 +131,11 @@ const Converter = () => {
                   borderWidth: 1,
                   borderColor: fromUnit === unit ? colors.primary : colors.border
                 }}
-              >
-                <Text style={{
+                textStyle={{
                   fontSize: 12,
                   color: fromUnit === unit ? 'white' : colors.text
-                }}>
-                  {unit}
-                </Text>
-              </Pressable>
+                }}
+              />
             ))}
           </View>
 
@@ -160,9 +160,10 @@ const Converter = () => {
           <Text style={{ fontSize: 16, fontWeight: '600', color: colors.text, marginBottom: 10 }}>To:</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
             {units.map((unit) => (
-              <Pressable
+              <AnimatedButton
                 key={unit}
                 onPress={() => setToUnit(unit)}
+                title={unit}
                 style={{
                   backgroundColor: toUnit === unit ? colors.primary : colors.background,
                   paddingVertical: 8,
@@ -170,14 +171,11 @@ const Converter = () => {
                   borderWidth: 1,
                   borderColor: toUnit === unit ? colors.primary : colors.border
                 }}
-              >
-                <Text style={{
+                textStyle={{
                   fontSize: 12,
                   color: toUnit === unit ? 'white' : colors.text
-                }}>
-                  {unit}
-                </Text>
-              </Pressable>
+                }}
+              />
             ))}
           </View>
 

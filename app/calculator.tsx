@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
+import AnimatedButton from './components/AnimatedButton';
 import { useTheme } from '../store/hooks';
 import { ThemeColors } from '../theme/colors';
 
@@ -95,9 +96,12 @@ const Calculator = () => {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={{ backgroundColor: colors.primary, paddingTop: 50, paddingHorizontal: 20, paddingBottom: 20, flexDirection: 'row', alignItems: 'center' }}>
-        <Pressable onPress={() => navigation.goBack()} style={{ marginRight: 15 }}>
-          <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>← Back</Text>
-        </Pressable>
+        <AnimatedButton
+          onPress={() => navigation.goBack()}
+          title="← Back"
+          style={{ marginRight: 15 }}
+          textStyle={{ color: 'white', fontSize: 16, fontWeight: '600' }}
+        />
         <Text style={{ fontSize: 24, fontWeight: 'bold', color: 'white', flex: 1 }}>Calculator</Text>
       </View>
 
@@ -106,19 +110,25 @@ const Calculator = () => {
       </View>
 
       <View style={{ flexDirection: 'row', paddingHorizontal: 20, gap: 10, marginBottom: 10 }}>
-        <Pressable onPress={handleClear} style={{ flex: 1, backgroundColor: colors.danger, padding: 20, alignItems: 'center', shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}>
-          <Text style={{ fontSize: 20, fontWeight: '600', color: 'white' }}>C</Text>
-        </Pressable>
-        <Pressable onPress={handleBackspace} style={{ flex: 1, backgroundColor: colors.danger, padding: 20, alignItems: 'center', shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}>
-          <Text style={{ fontSize: 20, fontWeight: '600', color: 'white' }}>BS</Text>
-        </Pressable>
+        <AnimatedButton
+          onPress={handleClear}
+          title="C"
+          style={{ flex: 1, backgroundColor: colors.danger, padding: 20, alignItems: 'center', shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}
+          textStyle={{ fontSize: 20, fontWeight: '600', color: 'white' }}
+        />
+        <AnimatedButton
+          onPress={handleBackspace}
+          title="BS"
+          style={{ flex: 1, backgroundColor: colors.danger, padding: 20, alignItems: 'center', shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}
+          textStyle={{ fontSize: 20, fontWeight: '600', color: 'white' }}
+        />
       </View>
 
       <ScrollView style={{ paddingHorizontal: 20, paddingBottom: 30, flex: 1 }}>
         {buttons.map((row, rowIndex) => (
           <View key={rowIndex} style={{ flexDirection: 'row', marginBottom: 10, gap: 10 }}>
             {row.map((btn) => (
-              <Pressable
+              <AnimatedButton
                 key={btn}
                 onPress={() => {
                   if (btn === '=') handleEquals();
@@ -126,7 +136,8 @@ const Calculator = () => {
                   else if (['+', '-', '*', '/'].includes(btn)) handleOperation(btn);
                   else handleNumber(btn);
                 }}
-                style={({ pressed }) => ({
+                title={btn}
+                style={{
                   flex: 1,
                   backgroundColor: ['+', '-', '*', '/'].includes(btn) ? colors.primary : (btn === '=' ? colors.secondary : colors.background),
                   padding: 20,
@@ -136,11 +147,9 @@ const Calculator = () => {
                   shadowOpacity: 0.1,
                   shadowRadius: 4,
                   elevation: 3,
-                  opacity: pressed ? 0.7 : 1
-                })}
-              >
-                <Text style={{ fontSize: 20, fontWeight: '600', color: ['+', '-', '*', '/'].includes(btn) || btn === '=' ? 'white' : colors.text }}>{btn}</Text>
-              </Pressable>
+                }}
+                textStyle={{ fontSize: 20, fontWeight: '600', color: ['+', '-', '*', '/'].includes(btn) || btn === '=' ? 'white' : colors.text }}
+              />
             ))}
           </View>
         ))}

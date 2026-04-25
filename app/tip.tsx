@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { ScrollView, Text, TextInput, View } from 'react-native';
+import AnimatedButton from './components/AnimatedButton';
 import { useTheme } from '../store/hooks';
 import { ThemeColors } from '../theme/colors';
 
@@ -95,9 +96,12 @@ const TipCalculator = () => {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={{ backgroundColor: colors.primary, paddingTop: 50, paddingHorizontal: 20, paddingBottom: 20, flexDirection: 'row', alignItems: 'center' }}>
-        <Pressable onPress={() => navigation.goBack()} style={{ marginRight: 15 }}>
-          <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>← Back</Text>
-        </Pressable>
+        <AnimatedButton
+          onPress={() => navigation.goBack()}
+          title="← Back"
+          style={{ marginRight: 15 }}
+          textStyle={{ color: 'white', fontSize: 16, fontWeight: '600' }}
+        />
         <Text style={{ fontSize: 24, fontWeight: 'bold', color: 'white', flex: 1 }}>Tip Calculator</Text>
       </View>
 
@@ -119,9 +123,10 @@ const TipCalculator = () => {
           <Text style={{ fontSize: 16, fontWeight: '600', color: colors.text, marginBottom: 12 }}>Tip Percentage (%)</Text>
           <View style={{ flexDirection: 'row', gap: 8, marginBottom: 12 }}>
             {presetTips.map((tip) => (
-              <Pressable
+              <AnimatedButton
                 key={tip}
                 onPress={() => handleTipChange(tip.toString())}
+                title={`${tip}%`}
                 style={{
                   flex: 1,
                   backgroundColor: tipPercentage === tip.toString() ? colors.primary : colors.background,
@@ -130,15 +135,12 @@ const TipCalculator = () => {
                   borderWidth: 1,
                   borderColor: tipPercentage === tip.toString() ? colors.primary : colors.border
                 }}
-              >
-                <Text style={{
+                textStyle={{
                   fontSize: 14,
                   fontWeight: '600',
                   color: tipPercentage === tip.toString() ? 'white' : colors.text
-                }}>
-                  {tip}%
-                </Text>
-              </Pressable>
+                }}
+              />
             ))}
           </View>
           <TextInput
@@ -154,15 +156,15 @@ const TipCalculator = () => {
         <View style={{ backgroundColor: colors.background, padding: 16, marginBottom: 16, shadowColor: 'black', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 4, elevation: 3 }}>
           <Text style={{ fontSize: 16, fontWeight: '600', color: colors.text, marginBottom: 12 }}>Number of People</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <Pressable
+            <AnimatedButton
               onPress={() => {
                 const current = parseInt(numPeople) || 1;
                 if (current > 1) handlePeopleChange((current - 1).toString());
               }}
+              title="−"
               style={{ width: 50, height: 50, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }}
-            >
-              <Text style={{ fontSize: 24, color: 'white', fontWeight: 'bold' }}>−</Text>
-            </Pressable>
+              textStyle={{ fontSize: 24, color: 'white', fontWeight: 'bold' }}
+            />
             <TextInput
               style={{ flex: 1, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 12, paddingVertical: 12, fontSize: 16, color: colors.text, textAlign: 'center', backgroundColor: colors.background }}
               keyboardType="decimal-pad"
@@ -170,22 +172,25 @@ const TipCalculator = () => {
               onChangeText={handlePeopleChange}
               placeholderTextColor={colors.text}
             />
-            <Pressable
+            <AnimatedButton
               onPress={() => {
                 const current = parseInt(numPeople) || 1;
                 handlePeopleChange((current + 1).toString());
               }}
+              title="+"
               style={{ width: 50, height: 50, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }}
-            >
-              <Text style={{ fontSize: 24, color: 'white', fontWeight: 'bold' }}>+</Text>
-            </Pressable>
+              textStyle={{ fontSize: 24, color: 'white', fontWeight: 'bold' }}
+            />
           </View>
         </View>
 
         <View style={{ flexDirection: 'row', gap: 10, marginBottom: 20 }}>
-          <Pressable onPress={handleClear} style={{ flex: 1, backgroundColor: colors.danger, paddingVertical: 14, alignItems: 'center' }}>
-            <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Clear</Text>
-          </Pressable>
+          <AnimatedButton
+            onPress={handleClear}
+            title="Clear"
+            style={{ flex: 1, backgroundColor: colors.danger, paddingVertical: 14, alignItems: 'center' }}
+            textStyle={{ color: 'white', fontSize: 16, fontWeight: '600' }}
+          />
         </View>
 
         {result && (

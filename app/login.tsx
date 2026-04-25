@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import React, { useReducer } from 'react';
-import { Alert, Pressable, Text, TextInput, View } from 'react-native';
+import { Alert, Text, TextInput, View } from 'react-native';
+import AnimatedButton from './components/AnimatedButton';
 import { useUser } from '../context/UserContext';
 import { useTheme } from '../store/hooks';
 import { ThemeColors } from '../theme/colors';
@@ -123,12 +124,18 @@ const Login = () => {
       {formState.errors.password && <Text style={{ color: colors.danger, fontSize: 14, marginBottom: 12, marginTop: -8 }}>{formState.errors.password}</Text>}
 
       <View style={{ flexDirection: 'row', gap: 12, marginTop: 20 }}>
-        <Pressable style={{ flex: 1, backgroundColor: 'dodgerblue', padding: 14, alignItems: 'center' }} onPress={handleLogin}>
-          <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Login</Text>
-        </Pressable>
-        <Pressable style={{ flex: 1, backgroundColor: 'darkgray', padding: 14, alignItems: 'center' }} onPress={handleReset}>
-          <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Reset</Text>
-        </Pressable>
+        <AnimatedButton
+          onPress={handleLogin}
+          title="Login"
+          style={{ flex: 1, backgroundColor: 'dodgerblue', padding: 14, alignItems: 'center' }}
+          textStyle={{ color: 'white', fontSize: 16, fontWeight: '600' }}
+        />
+        <AnimatedButton
+          onPress={handleReset}
+          title="Reset"
+          style={{ flex: 1, backgroundColor: 'darkgray', padding: 14, alignItems: 'center' }}
+          textStyle={{ color: 'white', fontSize: 16, fontWeight: '600' }}
+        />
       </View>
     </View>
   );

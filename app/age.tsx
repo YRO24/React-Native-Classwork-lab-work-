@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { ScrollView, Text, TextInput, View } from 'react-native';
+import AnimatedButton from './components/AnimatedButton';
 import { useTheme } from '../store/hooks';
 import { ThemeColors } from '../theme/colors';
 
@@ -63,9 +64,12 @@ const AgeCalculator = () => {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={{ backgroundColor: colors.primary, paddingTop: 50, paddingHorizontal: 20, paddingBottom: 20, flexDirection: 'row', alignItems: 'center' }}>
-        <Pressable onPress={() => navigation.goBack()} style={{ marginRight: 15 }}>
-          <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>← Back</Text>
-        </Pressable>
+        <AnimatedButton
+          onPress={() => navigation.goBack()}
+          title="← Back"
+          style={{ marginRight: 15 }}
+          textStyle={{ color: 'white', fontSize: 16, fontWeight: '600' }}
+        />
         <Text style={{ fontSize: 24, fontWeight: 'bold', color: 'white', flex: 1 }}>Age Calculator</Text>
       </View>
 
@@ -126,12 +130,18 @@ const AgeCalculator = () => {
         </View>
 
         <View style={{ flexDirection: 'row', gap: 10, marginBottom: 20 }}>
-          <Pressable onPress={handleCalculate} style={{ flex: 1, backgroundColor: colors.secondary, paddingVertical: 14, alignItems: 'center' }}>
-            <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Calculate</Text>
-          </Pressable>
-          <Pressable onPress={handleClear} style={{ flex: 1, backgroundColor: colors.danger, paddingVertical: 14, alignItems: 'center' }}>
-            <Text style={{ color: 'white', fontSize: 16, fontWeight: '600' }}>Clear</Text>
-          </Pressable>
+          <AnimatedButton
+            onPress={handleCalculate}
+            title="Calculate"
+            style={{ flex: 1, backgroundColor: colors.secondary, paddingVertical: 14, alignItems: 'center' }}
+            textStyle={{ color: 'white', fontSize: 16, fontWeight: '600' }}
+          />
+          <AnimatedButton
+            onPress={handleClear}
+            title="Clear"
+            style={{ flex: 1, backgroundColor: colors.danger, paddingVertical: 14, alignItems: 'center' }}
+            textStyle={{ color: 'white', fontSize: 16, fontWeight: '600' }}
+          />
         </View>
 
         {result && (
