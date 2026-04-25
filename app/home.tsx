@@ -19,6 +19,8 @@ const Home = () => {
     { name: 'Tip Calculator', route: '/tip' },
     { name: 'Percentage', route: '/percentage' },
     { name: 'Sampledata', route:'/sampledata'},
+    { name: 'Animations', route: '/animations' },
+    { name: 'Device Hardware', route: '/hardware' },
   ];
 
   const handleLogout = () => {
