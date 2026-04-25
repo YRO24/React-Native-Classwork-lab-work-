@@ -1,0 +1,5 @@
+{"sessionId":"cb0182","runId":"post-fix","hypothesisId":"H12","location":"screens/sampledata/index.web.tsx:15","message":"external web sampledata module initialized","data":{"sqliteEnabled":false},"timestamp":1774586702461}
+{"sessionId":"cb0182","runId":"post-fix","hypothesisId":"H10","location":"app/sampledata.tsx:15","message":"sampledata web-safe module initialized","data":{"sqliteEnabled":false},"timestamp":1774586702760}
+{"sessionId":"cb0182","runId":"pre-fix","hypothesisId":"H2","location":"app/_layout.tsx:20","message":"layout module loaded","data":{"hasSampledataImport":true},"timestamp":1774586702761}
+{"sessionId":"cb0182","runId":"pre-fix","hypothesisId":"H3","location":"app/_layout.tsx:35","message":"root navigator render","data":{"screenCount":10},"timestamp":1774586702773}
+{"sessionId":"cb0182","runId":"pre-fix","hypothesisId":"H3","location":"app/_layout.tsx:35","message":"root navigator render","data":{"screenCount":10},"timestamp":1774586702775}
