@@ -58,12 +58,16 @@ function RootNavigator() {
   );
 }
 
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
 export default function RootLayout() {
   return (
-    <Provider store={store}>
-      <UserProvider>
-        <RootNavigator />
-      </UserProvider>
-    </Provider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <Provider store={store}>
+        <UserProvider>
+          <RootNavigator />
+        </UserProvider>
+      </Provider>
+    </GestureHandlerRootView>
   );
 }
